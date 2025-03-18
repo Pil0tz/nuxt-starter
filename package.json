@@ -2,14 +2,17 @@
   "name": "nuxt-starter",
   "private": true,
   "type": "module",
+  "private": true,
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
-    "generate": "nuxt generate",
     "postinstall": "nuxt prepare",
+    "generate": "nuxt generate",
+    "typecheck": "nuxt typecheck",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "lint:fix": "eslint . --fix",
+    "prepare": "husky"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.90",
@@ -17,13 +20,18 @@
     "@nuxt/ui": "^4.4.0",
     "nuxt": "^4.3.1",
     "tailwindcss": "^4.1.18",
+    "@nuxt/eslint": "1.2.0",
+    "eslint": "^9.0.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.15.1",
-    "eslint": "^10.0.0",
-    "typescript": "^5.9.3",
-    "vue-tsc": "^3.2.4"
+    "@antfu/eslint-config": "^4.10.1",
+    "eslint-plugin-format": "^1.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0"
+  },
+  "lint-staged": {
+    "*": "pnpm lint"
   }
 }

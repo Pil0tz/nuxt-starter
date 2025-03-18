@@ -19,7 +19,8 @@ export default defineNuxtConfig({
 
   eslint: {
     config: {
-      stylistic: {
+	standalone: false,
+	stylistic: {
         commaDangle: 'never',
         braceStyle: '1tbs'
       }
